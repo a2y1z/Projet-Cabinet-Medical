@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Médecin - Doctori</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- ==================== BARRE DE NAVIGATION LATERALE ==================== -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">D</div>
+            <h2>Doctori</h2>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-avatar" style="background: #ff6b6b;">M</div>
+            <div class="user-details">
+                <div class="user-name" id="medecinName"></div>
+                <div class="user-role" id="medecinRole"></div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="agenda">
+                <span class="nav-icon">📅</span>
+                <span>Calendrier</span>
+            </a>
+            <a href="#" class="nav-item" data-section="patients">
+                <span class="nav-icon">👥</span>
+                <span>Patients</span>
+            </a>
+            <a href="#" class="nav-item" data-section="rendezvous">
+                <span class="nav-icon">📋</span>
+                <span>Rendez-vous</span>
+            </a>
+            <a href="#" class="nav-item" data-section="paiements">
+                <span class="nav-icon">💳</span>
+                <span>Paiement</span>
+            </a>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtnMedecin">
+            <span>🚪</span> Déconnexion
+        </button>
+    </div>
+
+    <!-- ==================== CONTENU PRINCIPAL ==================== -->
+    <div class="main-content">
+        <!-- SECTION AGENDA -->
+        <div id="agenda" class="section active">
+            <div class="section-header">
+                <h1>Mon Agenda</h1>
+                <div class="current-date" id="currentDateMedecin"></div>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prevMonthMedecin">◀</button>
+                    <h2 id="calendarMonthMedecin">Décembre 2024</h2>
+                    <button class="calendar-nav" id="nextMonthMedecin">▶</button>
+                </div>
+
+                <div class="calendar">
+                    <div class="calendar-weekdays">
+                        <div>Lun</div>
+                        <div>Mar</div>
+                        <div>Mer</div>
+                        <div>Jeu</div>
+                        <div>Ven</div>
+                        <div>Sam</div>
+                        <div>Dim</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDaysMedecin">
+                        <!-- Jours générés par JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="today-schedule">
+                <h3>Rendez-vous d'aujourd'hui</h3>
+                <div id="todayAppointments"></div>
+            </div>
+        </div>
+
+        <!-- SECTION RENDEZ-VOUS -->
+        <div id="rendezvous" class="section">
+            <div class="section-header">
+                <h1>Mes Rendez-vous</h1>
+            </div>
+            <div class="appointments-list">
+                <div class="appointment-item">
+                    <div class="appointment-date">15 Nov 2024 - 10:00</div>
+                    <div class="appointment-patient">Jean Dupont</div>
+                    <div class="appointment-details">Suivi cardiologie</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION PAIEMENTS -->
+        <div id="paiements" class="section">
+            <div class="section-header">
+                <h1>Paiements</h1>
+            </div>
+            <div class="payments-summary">
+                <div class="payment-stat">
+                    <h3>Total du mois</h3>
+                    <div id="paymentsTotal" class="amount">0 €</div>
+                </div>
+                <div class="payment-stat">
+                    <h3>Paiements aujourd'hui</h3>
+                    <div id="paymentsToday" class="amount">0</div>
+                </div>
+                <div class="payment-stat">
+                    <h3>Paiements ce mois</h3>
+                    <div id="paymentsMonth" class="amount">0</div>
+                </div>
+            </div>
+            <div class="payments-list" id="paymentsList"></div>
+        </div>
+        <!-- SECTION MES PATIENTS -->
+        <div id="patients" class="section">
+            <div class="section-header">
+                <h1>Mes Patients</h1>
+                <div class="search-bar">
+                    <input type="text" id="searchPatient" placeholder="Rechercher un patient...">
+                </div>
+            </div>
+
+            <div class="patients-grid"></div>
+        </div>
+
+        <!-- SECTION CONSULTATIONS -->
+        <div id="consultations-medecin" class="section">
+            <div class="section-header">
+                <h1>Consultations Récentes</h1>
+            </div>
+
+            <div class="consultation-form">
+                <h3>Nouvelle Consultation</h3>
+                <div class="form-group">
+                    <label>Patient</label>
+                    <select id="patientSelect">
+                        <option value="">Sélectionner un patient</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Motif de consultation</label>
+                    <input type="text" id="consultationMotif" placeholder="Ex: Contrôle tension">
+                </div>
+                <div class="form-group">
+                    <label>Diagnostic</label>
+                    <textarea id="diagnostic" rows="3" placeholder="Entrez le diagnostic..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Observations</label>
+                    <textarea id="observations" rows="4" placeholder="Notes et observations..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Traitement prescrit</label>
+                    <textarea id="traitement" rows="3" placeholder="Médicaments et posologie..."></textarea>
+                </div>
+                <button class="btn-primary" id="saveConsultation">Enregistrer la Consultation</button>
+            </div>
+
+            <div class="consultations-history"></div>
+        </div>
+
+        <!-- SECTION ORDONNANCES -->
+        <div id="ordonnances-medecin" class="section">
+            <div class="section-header">
+                <h1>Rédiger une Ordonnance</h1>
+            </div>
+
+            <div class="ordonnance-form">
+                <div class="form-group">
+                    <label>Patient</label>
+                    <select id="ordonnancePatient">
+                        <option value="">Sélectionner un patient</option>
+                    </select>
+                </div>
+
+                <div id="medicationsList">
+                    <h3>Médicaments</h3>
+                    <div class="medication-item">
+                        <div class="form-row">
+                            <input type="text" placeholder="Nom du médicament" class="med-name">
+                            <input type="text" placeholder="Dosage" class="med-dosage">
+                            <input type="text" placeholder="Fréquence" class="med-frequency">
+                            <button class="btn-remove">✕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-secondary" id="addMedication">+ Ajouter un médicament</button>
+
+                <div class="form-group">
+                    <label>Instructions particulières</label>
+                    <textarea id="instructions" rows="4" placeholder="Instructions pour le patient..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Durée du traitement</label>
+                    <input type="text" id="duree" placeholder="Ex: 7 jours, 2 semaines...">
+                </div>
+
+                <button class="btn-primary" id="generateOrdonnance">Générer l'Ordonnance</button>
+            </div>
+        </div>
+
+        <!-- SECTION STATISTIQUES -->
+        <div id="statistiques" class="section">
+            <div class="section-header">
+                <h1>Statistiques</h1>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card-large">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number">247</div>
+                    <div class="stat-label">Patients Total</div>
+                </div>
+                <div class="stat-card-large">
+                    <div class="stat-icon">🩺</div>
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">Consultations Aujourd'hui</div>
+                </div>
+                <div class="stat-card-large">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number">125</div>
+                    <div class="stat-label">Consultations Ce Mois</div>
+                </div>
+                <div class="stat-card-large">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Ordonnances Ce Mois</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Consultations par mois</h3>
+                <div class="bar-chart">
+                    <div class="bar-item" style="height: 60%">
+                        <div class="bar-value">96</div>
+                        <div class="bar-label">Jan</div>
+                    </div>
+                    <div class="bar-item" style="height: 75%">
+                        <div class="bar-value">112</div>
+                        <div class="bar-label">Fév</div>
+                    </div>
+                    <div class="bar-item" style="height: 55%">
+                        <div class="bar-value">89</div>
+                        <div class="bar-label">Mar</div>
+                    </div>
+                    <div class="bar-item" style="height: 85%">
+                        <div class="bar-value">128</div>
+                        <div class="bar-label">Avr</div>
+                    </div>
+                    <div class="bar-item" style="height: 70%">
+                        <div class="bar-value">105</div>
+                        <div class="bar-label">Mai</div>
+                    </div>
+                    <div class="bar-item" style="height: 90%">
+                        <div class="bar-value">135</div>
+                        <div class="bar-label">Jun</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dossier Patient Modal -->
+    <div id="dossierModal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center;">
+        <div style="background:#fff; width: 600px; max-width: 95vw; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div style="padding:16px 20px; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between;">
+                <h2 style="margin:0; font-size:20px;">Dossier Médical</h2>
+                <button id="closeDossierModal" class="btn-secondary">Fermer</button>
+            </div>
+            <div style="padding:20px;">
+                <div style="margin-bottom:12px;">
+                    <strong>Patient:</strong> <span id="dossierPatientName"></span>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr; gap:12px;">
+                    <div>
+                        <div style="font-weight:600; margin-bottom:6px;">Historique</div>
+                        <div id="dossierHistorique" style="background:#f8f9fb; padding:12px; border-radius:8px;"></div>
+                    </div>
+                    <div>
+                        <div style="font-weight:600; margin-bottom:6px;">Allergies</div>
+                        <div id="dossierAllergies" style="background:#f8f9fb; padding:12px; border-radius:8px;"></div>
+                    </div>
+                    <div>
+                        <div style="font-weight:600; margin-bottom:6px;">Maladies Chroniques</div>
+                        <div id="dossierMaladies" style="background:#f8f9fb; padding:12px; border-radius:8px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="medecin-dashboard.js"></script>
+</body>
+</html>
