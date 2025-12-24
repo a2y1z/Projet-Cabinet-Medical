@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Patient - Doctori</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="left-section">
+            <button class="back-button" onclick="window.location.href='login.html'">← Retour</button>
+            <div class="left-content">
+                <h1>Créer un compte patient</h1>
+                <p>Gérez vos rendez-vous et votre dossier médical en toute simplicité.</p>
+            </div>
+        </div>
+        <div class="right-section">
+            <div class="login-box">
+                <div class="logo-container">
+                    <div class="login-logo">
+                        <div class="login-logo-icon">
+                            <div class="pin-shape"></div>
+                        </div>
+                        <span class="logo-text">doctori</span>
+                    </div>
+                    <div class="logo-subtitle">Inscription Patient</div>
+                </div>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <div class="input-container">
+                            <input type="text" id="nom" placeholder="Nom" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-container">
+                            <input type="text" id="prenom" placeholder="Prénom" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-container">
+                            <input type="date" id="date_de_naissance" placeholder="Date de naissance" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-container">
+                            <input type="text" id="adresse" placeholder="Adresse" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-container">
+                            <input type="text" id="telephone" placeholder="Téléphone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-container">
+                            <input type="email" id="mail" placeholder="Email" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Créer le compte</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const payload = {
+            nom: document.getElementById('nom').value,
+            prenom: document.getElementById('prenom').value,
+            date_de_naissance: document.getElementById('date_de_naissance').value,
+            adresse: document.getElementById('adresse').value,
+            telephone: document.getElementById('telephone').value,
+            mail: document.getElementById('mail').value
+        };
+        fetch('../Controllers/AuthController.php?action=signupPatient', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                alert('Inscription réussie. Vous pouvez vous connecter.');
+                window.location.href = 'login.html';
+            } else {
+                alert('Erreur lors de l’inscription');
+            }
+        })
+        .catch(() => alert('Erreur réseau'));
+    });
+    </script>
+    <script src="script.js"></script>
+</body>
+<html>
